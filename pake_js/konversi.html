@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Konversi Suhu</title>
+</head>
+<body>
+  <input type="number" id="suhu" placeholder="Masukkan suhu">
+  <select id="dari">
+    <option value="celcius">Celcius</option>
+    <option value="fahrenheit">Fahrenheit</option>
+    <option value="reamur">Reamur</option>
+    <option value="kelvin">Kelvin</option>
+  </select>
+  <select id="ke">
+    <option value="celcius">Celcius</option>
+    <option value="fahrenheit">Fahrenheit</option>
+    <option value="reamur">Reamur</option>
+    <option value="kelvin">Kelvin</option>
+  </select>
+  <button onclick="konversi()">Konversi</button>
+  <p id="hasil"></p>
+
+  <script>
+    function konversi() {
+      let nilai = parseFloat(document.getElementById("suhu").value);
+      let dari = document.getElementById("dari").value;
+      let ke = document.getElementById("ke").value;
+
+      // ubah ke Celcius
+      switch(dari) {
+        case "fahrenheit": nilai = (nilai - 32) * 5/9; break;
+        case "reamur": nilai = nilai * 5/4; break;
+        case "kelvin": nilai = nilai - 273.15; break;
+      }
+
+      // ubah ke satuan tujuan
+      switch(ke) {
+        case "fahrenheit": nilai = (nilai * 9/5) + 32; break;
+        case "reamur": nilai = nilai * 4/5; break;
+        case "kelvin": nilai = nilai + 273.15; break;
+      }
+
+      document.getElementById("hasil").innerText = `Hasil: ${nilai.toFixed(2)}`;
+    }
+  </script>
+</body>
+</html>
